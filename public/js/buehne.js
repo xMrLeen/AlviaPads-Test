@@ -22,11 +22,14 @@ new IntersectionObserver(e => { sicht = e[0].isIntersecting; }).observe(b); addE
   // Stationen: [Fortschritt, Ort xyz, Blick xyz, Drehung y, Neigung x]
   const breit = [[0, 0, 3.1, 11.8, 0, .06, 0, -.30, .10], [.36, .5, 14.6, 2.2, .5, 0, .1, 0, 0], [.44, .55, 15.2, .1, .55, 0, 0, 0, 0], [.60, .55, 15, .1, .55, 0, 0, 0, 0], [.86, 2.9, 1.75, 5.0, 1.75, -.1, 1.95, .12, 0], [1, 3.15, 1.35, 4.75, 1.85, -.1, 2.0, .18, 0]];
   const hochk = [[0, 0, 7.2, 22.5, 0, -.35, 0, -.34, .10], [.36, 0, 27, 3, 0, 0, .1, 0, 0], [.44, -.15, 28, .45, -.15, 0, .3, 0, 0], [.60, -.15, 27.5, .45, -.15, 0, .3, 0, 0], [.86, 3.2, 4.4, 8.2, 2.15, -.1, 2.0, .12, 0], [1, 3.4, 3.7, 7.6, 2.25, -.1, 2.05, .18, 0]];
+  // Ansicht von oben: Das Pad fuellt hoechstens 68 % der Hoehe, und ueber ihm bleibt Platz fuer Kopfzeile und Masslinie (126 px)
+  const OBEN = 126, UNTEN = 48; function einpassen() { const H = canvas.clientHeight || innerHeight, px = Math.min(H * .68, H - OBEN - UNTEN), hoehe = 5 * H / (2 * Math.tan(Math.PI * 13 / 180) * px), mitte = Math.max(H / 2, OBEN + px / 2), z = -(mitte - H / 2) * 5 / px;
+    for (const [i, h] of [[1, .97], [2, 1], [3, .99]]) { breit[i][2] = hoehe * h; if (i > 1) { breit[i][3] = z + .1; breit[i][6] = z; } } }
   const lage = q => { const S = kam.aspect < .8 ? hochk : breit; let i = 0; while (i < S.length - 2 && q > S[i + 1][0]) i++; const t = weich(S[i][0], S[i + 1][0], q); return S[i].map((x, k) => lerp(x, S[i + 1][k], t)); };
   const punkt = (x, z) => { v.set(x, 0, z).project(kam); return [(v.x + 1) / 2 * canvas.clientWidth, (1 - v.y) / 2 * canvas.clientHeight]; };
   let t0 = performance.now(), start = 0, da = false;
   const zeichne = t => {
-    const dt = Math.min(50, t - t0) / 1000; t0 = t; p += (ziel - p) * (1 - Math.exp(-dt * 8)); if (Math.abs(ziel - p) < .0002) p = ziel; if (!sicht) return; ebenen(); passt();
+    const dt = Math.min(50, t - t0) / 1000; t0 = t; p += (ziel - p) * (1 - Math.exp(-dt * 8)); if (Math.abs(ziel - p) < .0002) p = ziel; if (!sicht) return; ebenen(); if (passt()) einpassen();
     start = Math.min(1, start + dt / 1.6); const an = 1 - (1 - start) ** 3, k = lage(p), ruhe = 1 - weich(.12, .40, p), schweb = still ? 0 : ruhe;
     ort.set(k[1] + mx * .7 * ruhe, k[2] - my * .5 * ruhe, k[3]); blick.set(k[4], k[5], k[6]); kam.position.copy(ort); kam.lookAt(blick);
     m.gruppe.rotation.y = k[7] + mx * .12 * ruhe + Math.sin(t / 2900) * .02 * schweb; m.gruppe.rotation.x = k[8] + Math.sin(t / 2300) * .014 * schweb; m.gruppe.position.y = Math.sin(t / 1900) * .05 * schweb - (1 - an) * .9; m.welle(t / 1000, schweb * .7);
