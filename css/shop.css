@@ -116,3 +116,10 @@ form .feld + .feld { margin-top: .3rem; } .themen { display: flex; flex-wrap: wr
 }
 @media (max-width: 420px) { .kaufzeile { flex-wrap: wrap; } .korbzeile { grid-template-columns: 5rem 1fr; } .korbzeile > strong { grid-column: 2; } .modell small { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .flug { height: auto; } .drehung { height: auto; } .drehbuehne { position: relative; } }
+
+/* Warteliste unter dem Flug */
+.warte { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; padding: var(--luft) var(--rand); text-align: center; }
+.warte form { width: min(30rem, 100%); text-align: left; } .warte label { display: block; margin-bottom: .35rem; font-weight: 500; }
+.wartezeile { display: flex; flex-wrap: wrap; gap: .5rem; } .wartezeile input { flex: 1 1 14rem; min-height: 3rem; padding: 0 .9rem; border: 1px solid var(--linie); border-radius: 0; background: var(--weiss); }
+.warte form .klein { margin-top: .7rem; } .wartestand { font-weight: 500; } .wartestand:empty { display: none; }
+.warte .honig { position: absolute; left: -99rem; }
