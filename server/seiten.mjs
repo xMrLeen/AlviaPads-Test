@@ -68,7 +68,7 @@ export function start(l, B) {
 <div class="lage nebel" aria-hidden="true"></div><div class="name">${name}</div>
 <div class="ersatz">${bild('produkt-frei', '', { l, eager: true, sizes: '70vw' })}</div><canvas aria-hidden="true"></canvas>
 <div class="mass mx" aria-hidden="true"><span>500 mm</span></div><div class="mass my" aria-hidden="true"><span>500 mm</span></div>
-<div class="titel"><h1>${t.h1}</h1><p>${t.heroText}</p></div>
+<div class="titel"><h1>${t.h1}</h1><p>${t.heroText}</p><button type="button" class="marke" data-hin><span>${t.warteKnopf}</span></button></div>
 <div class="stimme s1"><h2>${t.stimme1}</h2><p>${t.stimme1t}</p></div><div class="stimme s2"><h2>${t.stimme2}</h2><p>${t.stimme2t}</p></div></div></section>
 <section class="warte" data-warte><button type="button" class="marke" data-oeffnen aria-expanded="false" aria-controls="warteform"><span>${t.warteKnopf}</span></button>
 <form id="warteform" data-form hidden novalidate><label for="warte-email">${t.email}</label><div class="wartezeile"><input id="warte-email" name="email" type="email" autocomplete="email" maxlength="120" required><button class="knopf">${t.warteSenden}</button></div>
