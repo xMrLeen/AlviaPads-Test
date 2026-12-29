@@ -1,0 +1,14 @@
+node_modules/
+data/
+*.log
+*.mmdb
+.env
+# grosse Rohdaten der Bilder und Modelle
+entwurf/**/roh/
+entwurf/**/tex/
+entwurf/**/out/
+*.blend1
+*.exr
+*.latent
+entwurf/**/*.mp4
+entwurf/**/*.tif

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ALVIA Admin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/admin/admin.css"><script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+<div id="tor"></div>
+<div id="app" hidden>
+  <a class="sprung" href="#blatt" data-sprung>Zum Inhalt</a>
+  <aside>
+    <div class="oben"><a class="marke" href="#uebersicht"><img src="/logo.svg" alt="ALVIA"><span>Admin</span></a><button class="b mini menue" aria-expanded="false" aria-controls="menue">Menü</button></div>
+    <div id="menue"><nav aria-label="Bereiche"></nav><div class="unten"><a href="/" target="_blank" rel="noopener">Shop ansehen</a><button data-tat="abmelden">Abmelden</button></div></div>
+  </aside>
+  <main id="blatt" tabindex="-1"></main>
+</div>
+<div id="meldungen" role="status" aria-live="polite"></div>
+</body>
+</html>
