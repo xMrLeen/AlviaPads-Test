@@ -68,12 +68,13 @@ export function start(l, B) {
 <div class="lage nebel" aria-hidden="true"></div><div class="name">${name}</div>
 <div class="ersatz">${bild('produkt-frei', '', { l, eager: true, sizes: '70vw' })}</div><canvas aria-hidden="true"></canvas>
 <div class="mass mx" aria-hidden="true"><span>500 mm</span></div><div class="mass my" aria-hidden="true"><span>500 mm</span></div>
-<div class="titel"><h1>${t.h1}</h1><p>${t.heroText}</p><button type="button" class="marke" data-hin><span>${t.warteKnopf}</span></button></div>
+<div class="titel"><h1>${t.h1}</h1><p>${t.heroText}</p><button type="button" class="marke" data-hin aria-haspopup="dialog"><span>${t.warteKnopf}</span></button></div>
 <div class="stimme s1"><h2>${t.stimme1}</h2><p>${t.stimme1t}</p></div><div class="stimme s2"><h2>${t.stimme2}</h2><p>${t.stimme2t}</p></div></div></section>
-<section class="warte" data-warte><button type="button" class="marke" data-oeffnen aria-expanded="false" aria-controls="warteform"><span>${t.warteKnopf}</span></button>
-<form id="warteform" data-form hidden novalidate><label for="warte-email">${t.email}</label><div class="wartezeile"><input id="warte-email" name="email" type="email" autocomplete="email" maxlength="120" required><button class="knopf">${t.warteSenden}</button></div>
+<section class="warte" data-warte><button type="button" class="marke" data-oeffnen aria-haspopup="dialog"><span>${t.warteKnopf}</span></button>
+<dialog class="wartefenster" data-dialog data-lenis-prevent aria-labelledby="wartetitel"><button type="button" class="zu" data-zu aria-label="${l === 'de' ? 'Schliessen' : 'Close'}">×</button><h2 id="wartetitel">${t.warteKnopf}</h2>
+<form data-form novalidate><label for="warte-email">${t.email}</label><div class="wartezeile"><input id="warte-email" name="email" type="email" autocomplete="email" maxlength="120" required><button class="knopf">${t.warteSenden}</button></div>
 <p class="honig" aria-hidden="true"><input name="webseite" tabindex="-1" autocomplete="off"></p><p class="klein">${t.warteHinweis} ${link(weg(l, 'datenschutz'), l === 'de' ? 'Datenschutz' : 'Privacy')}</p></form>
-<p class="wartestand" role="status" data-stand data-sendet="${e(t.sendet)}" data-ok="${e(t.warteOk)}" data-okkurz="${e(t.warteOkKurz)}" data-doppelt="${e(t.warteDoppelt)}" data-falsch="${e(t.warteFalsch)}" data-fehler="${e(t.warteFehler)}" data-aus="${e(t.warteAus)}"></p></section>` });
+<p class="wartestand" role="status" data-stand data-sendet="${e(t.sendet)}" data-ok="${e(t.warteOk)}" data-okkurz="${e(t.warteOkKurz)}" data-doppelt="${e(t.warteDoppelt)}" data-falsch="${e(t.warteFalsch)}" data-fehler="${e(t.warteFehler)}" data-aus="${e(t.warteAus)}"></p></dialog></section>` });
 }
 
 /** Der Aufbau als Animation, auf der Produktseite und oben auf der Seite Aufbau */

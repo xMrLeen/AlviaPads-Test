@@ -3,8 +3,9 @@
 const ZIEL = '';
 const w = document.querySelector('[data-warte]'), knopf = w.querySelector('[data-oeffnen]'), form = w.querySelector('[data-form]'), stand = w.querySelector('[data-stand]');
 const feld = form.elements.email, senden = form.querySelector('.knopf');
-const oeffnen = () => { knopf.hidden = true; if (!stand.textContent) form.hidden = false; w.scrollIntoView({ block: 'center' }); feld.focus({ preventScroll: true }); };
+const fenster = w.querySelector('[data-dialog]'), oeffnen = () => { fenster.showModal(); if (!form.hidden) feld.focus(); };
 knopf.addEventListener('click', oeffnen); document.querySelector('[data-hin]').addEventListener('click', oeffnen);
+fenster.querySelector('[data-zu]').addEventListener('click', () => fenster.close()); fenster.addEventListener('click', e => { if (e.target === fenster) fenster.close(); });
 form.addEventListener('submit', async e => {
   e.preventDefault(); const t = stand.dataset;
   if (!feld.value || !feld.checkValidity()) { stand.textContent = t.falsch; feld.focus(); return; }

@@ -119,9 +119,13 @@ form .feld + .feld { margin-top: .3rem; } .themen { display: flex; flex-wrap: wr
 
 /* Warteliste unter dem Flug */
 .warte { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; padding: var(--luft) var(--rand); text-align: center; }
-.warte form { width: min(30rem, 100%); text-align: left; } .warte label { display: block; margin-bottom: .35rem; font-weight: 500; }
+.warte form { text-align: left; } .warte label { display: block; margin-bottom: .35rem; font-weight: 500; }
 .wartezeile { display: flex; flex-wrap: wrap; gap: .5rem; } .wartezeile input { flex: 1 1 14rem; min-height: 3rem; padding: 0 .9rem; border: 1px solid var(--linie); border-radius: 0; background: var(--weiss); }
 .warte form .klein { margin-top: .7rem; } .wartestand { font-weight: 500; } .wartestand:empty { display: none; }
 .warte .honig { position: absolute; left: -99rem; }
 .warte .marke, .titel .marke { min-height: 4.75rem; padding: 0 2.75rem; font-size: 1.4rem; justify-content: center; }
 @media (max-width: 800px) { .titel .marke { width: 100%; } }
+.wartefenster { width: min(32rem, calc(100% - 2rem)); padding: 0; border: 0; background: var(--grund); color: var(--tinte); box-shadow: 0 20px 60px rgb(21 25 29 / .3); }
+.wartefenster::backdrop { background: rgb(21 25 29 / .55); }
+.wartefenster[open] { display: flex; flex-direction: column; gap: 1.2rem; padding: 2.5rem clamp(1.1rem, 5vw, 2rem) 2rem; }
+.wartefenster h2 { text-align: left; } .wartefenster .zu { position: absolute; top: .3rem; right: .5rem; width: 2.75rem; height: 2.75rem; font-size: 1.8rem; line-height: 1; }
