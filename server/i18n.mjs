@@ -24,7 +24,7 @@ export const T = {
     kaufT: 'Control CC01', kaufText: 'Unser erstes Pad. Schwarzer Stoff, darunter dichter PU-Schaum, der nicht nachgibt wie ein weiches Pad.',
     merkmale: ['500 × 500 × 4 mm', 'Moonnight Black', 'Vernähte Kante', 'Rutschfeste Unterseite'],
     details1: 'Alle Angaben',
-    wanderT: 'Rollt sich ein', wander: 'Stoff und Schaum geben nach. Du kannst das Pad rollen und unter den Arm klemmen, zum Beispiel für den Weg zu Freunden.',
+    wanderT: 'Kommt flach an', wander: 'Wir verschicken das Pad flach. Du legst es auf den Tisch und kannst gleich spielen, ohne zu warten, bis es sich glattgelegt hat.',
     weitT: 'Der Berg im Logo', weit: 'Unten rechts auf dem Pad steht ein Berg. Mit unserem Logo kommt er auf jedes Stück, klein und weiss, dort wo ihn die Maus nicht stört.',
     aufbauT: 'Drei Lagen und eine Naht', aufbauText: 'Oben Stoff, in der Mitte PU-Schaum mit hoher Dichte, unten eine Lage mit Fischgratmuster, die am Tisch haftet.', aufbauLink: 'Zum Aufbau',
     tischT: 'Auf dem Tisch',
@@ -32,7 +32,7 @@ export const T = {
     inKorb: 'In den Warenkorb', ausverkauft: 'Ausverkauft', anLager: n => `${n} an Lager`, knapp: n => `Noch ${n} an Lager`,
     bilder: 'Bilder', modell: '3D-Modell', modellLaden: 'Modell wird geladen', ziehen: 'Ziehen dreht, Rad oder zwei Finger zoomen', zerlegen: 'Zerlegen', zusammen: 'Zusammensetzen', keinWebgl: 'Dieser Browser zeigt das 3D-Modell nicht an. Die Bilder zeigen dasselbe Pad.',
     vorher: 'Vorheriges Bild', naechstes: 'Nächstes Bild', weitere: 'Weitere Pads', menge: 'Menge', versand: 'Versand', kostenlos: 'kostenlos', total: 'Total', gelegt: 'Liegt im Warenkorb', zumKorb: 'Zum Warenkorb', zahltMit: 'TWINT, Visa, Mastercard', liefert: 'Lieferung:',
-    farbe: 'Farbe', farbname: 'Moonnight Black', groesse: 'Grösse', rueck: '14 Tage Rückgabe, unbenutzt',
+    farbe: 'Farbe', farbname: 'Moonnight Black', groesse: 'Grösse', rueck: '14 Tage Rückgabe, unbenutzt', flach: 'Flach verschickt, sofort spielbereit',
 
     zerlegtT: 'Aufbau', zerlegt: [['Stoff', 'Die Oberfläche, auf der die Maus läuft. Auf Kontrolle abgestimmt, mit aufgedrucktem Logo.'], ['PU-Schaum', 'Die Füllung. Hohe Dichte, damit das Pad unter der Hand nicht einsinkt.'], ['Unterseite', 'Fischgratmuster, rutschfest. Es hält das Pad am Tisch, auch bei schnellen Bewegungen.'], ['Naht', 'Fasst die drei Lagen rundum ein, damit sie sich am Rand nicht lösen.']], drehHinweis: 'Weiterscrollen dreht das Pad',
     details: 'Masse und Material', tab: [['Modell', 'ALVIA Control CC01'], ['Grösse', '500 × 500 mm'], ['Dicke', '4 mm'], ['Farbe', 'Moonnight Black'], ['Oberfläche', 'Stoff, auf Kontrolle abgestimmt'], ['Füllung', 'PU-Schaum mit hoher Dichte'], ['Unterseite', 'rutschfest'], ['Kante', 'rundum vernäht, flach'], ['Entworfen', 'in der Schweiz']],
@@ -40,7 +40,7 @@ export const T = {
     aufbauSeite: [
       ['Stoff', 'Auf dieser Lage läuft die Maus. Der Stoff ist auf kontrollierte Bewegungen abgestimmt, daher der Name Control. Das feine Korn siehst du nur aus der Nähe, aus normaler Distanz ist das Pad einfach matt und schwarz.', 'produkt-ecke'],
       ['Naht', 'Die Kante ist rundum eingefasst. Der Faden liegt flach, damit er am Handgelenk nicht aufträgt, und hält die Lagen am Rand zusammen.', 'produkt-kante'],
-      ['PU-Schaum', 'In der Mitte liegt Schaum mit hoher Dichte. Zusammen mit Stoff und Unterseite kommt das Pad auf vier Millimeter.', 'produkt-rolle'],
+      ['PU-Schaum', 'In der Mitte liegt Schaum mit hoher Dichte. Zusammen mit Stoff und Unterseite kommt das Pad auf vier Millimeter.', 'produkt-schaum'],
       ['Unterseite', 'Unten ist ein Fischgratmuster eingeprägt. Das Pad haftet damit am Tisch, ohne dass du es festkleben musst.', 'produkt-unterseite']],
     aufbauIntro: 'Das Control CC01 besteht aus drei Lagen, die eine Naht zusammenhält. Hier siehst du jede einzeln.',
 
@@ -59,7 +59,7 @@ export const T = {
 
     kontaktText: 'Wir antworten per E-Mail. Wenn es um eine Bestellung geht, schreib bitte die Bestellnummer dazu.', thema: 'Worum geht es?', themen: { frage: 'Frage zum Pad', bestellung: 'Bestellung', tester: 'Mittesten' }, testerHilfe: 'Spiel, DPI, Sensitivity, jetziges Pad und warum du testen möchtest.', nachricht: 'Nachricht', senden: 'Nachricht senden', gesendet: 'Danke, die Nachricht ist angekommen. Die Antwort kommt per E-Mail.',
     faq: [
-      ['Lieferung', '{laender}. {versand}'],
+      ['Lieferung', '{laender}. {versand} Das Pad kommt flach verpackt und ist sofort spielbereit.'],
       ['Zahlung', 'Mit TWINT oder Kreditkarte, in Schweizer Franken.'],
       ['Rückgabe', 'Innert 14 Tagen ab Erhalt, unbenutzt und unbeschädigt, wenn möglich in der Originalverpackung. Den Rückversand zahlst du, ausser das Pad war defekt oder falsch geliefert. Das Geld kommt innert 14 Tagen nach der Prüfung zurück, auf demselben Weg, wie du bezahlt hast.'],
       ['Etwas ist defekt', 'Schreib uns mit der Bestellnummer und wenn möglich einem Foto. Wir ersetzen das Pad oder zahlen das Geld zurück. Es gilt die gesetzliche Gewährleistung von zwei Jahren.'],
@@ -85,7 +85,7 @@ export const T = {
     kaufT: 'Control CC01', kaufText: 'Our first pad. Black cloth on dense PU foam that does not give way like a soft pad.',
     merkmale: ['500 × 500 × 4 mm', 'Moonnight Black', 'Stitched edges', 'Anti-slip base'],
     details1: 'Full details',
-    wanderT: 'Rolls up', wander: 'Cloth and foam bend. You can roll the pad and tuck it under your arm, for the walk to a friend’s place for example.',
+    wanderT: 'Arrives flat', wander: 'We ship the pad flat. Put it on your desk and start playing, with no waiting for it to settle.',
     weitT: 'The mountain in the logo', weit: 'There is a mountain in the bottom right corner of the pad. It comes with our logo on every piece, small and white, where the mouse does not run into it.',
     aufbauT: 'Three layers and a seam', aufbauText: 'Cloth on top, high-density PU foam in the middle and a herringbone layer underneath that grips the desk.', aufbauLink: 'See the construction',
     tischT: 'On the desk',
@@ -93,7 +93,7 @@ export const T = {
     inKorb: 'Add to cart', ausverkauft: 'Sold out', anLager: n => `${n} in stock`, knapp: n => `Only ${n} left`,
     bilder: 'Photos', modell: '3D model', modellLaden: 'Loading model', ziehen: 'Drag to turn, scroll or pinch to zoom', zerlegen: 'Take apart', zusammen: 'Put together', keinWebgl: 'This browser cannot show the 3D model. The photos show the same pad.',
     vorher: 'Previous photo', naechstes: 'Next photo', weitere: 'More pads', menge: 'Quantity', versand: 'Shipping', kostenlos: 'free', total: 'Total', gelegt: 'Added to your cart', zumKorb: 'View cart', zahltMit: 'TWINT, Visa, Mastercard', liefert: 'Ships to:',
-    farbe: 'Colour', farbname: 'Moonnight Black', groesse: 'Size', rueck: '14-day returns, unused',
+    farbe: 'Colour', farbname: 'Moonnight Black', groesse: 'Size', rueck: '14-day returns, unused', flach: 'Shipped flat, ready to play',
 
     zerlegtT: 'Construction', zerlegt: [['Cloth', 'The surface your mouse runs on. Tuned for control, with the logo printed on it.'], ['PU foam', 'The core. High density, so the pad does not sink under your hand.'], ['Base', 'Herringbone pattern, anti-slip. It keeps the pad on the desk, even in fast movements.'], ['Seam', 'Binds the three layers all the way round so they do not come apart at the edge.']], drehHinweis: 'Keep scrolling to turn the pad',
     details: 'Size and material', tab: [['Model', 'ALVIA Control CC01'], ['Size', '500 × 500 mm'], ['Thickness', '4 mm'], ['Colour', 'Moonnight Black'], ['Surface', 'Cloth, tuned for control'], ['Core', 'High-density PU foam'], ['Base', 'Anti-slip'], ['Edge', 'Stitched all round, low profile'], ['Designed', 'in Switzerland']],
@@ -101,7 +101,7 @@ export const T = {
     aufbauSeite: [
       ['Cloth', 'This is the layer your mouse runs on. The cloth is tuned for controlled movement, which is where the name Control comes from. You only see the fine grain up close. From a normal distance the pad is simply matt and black.', 'produkt-ecke'],
       ['Seam', 'The edge is bound all the way round. The thread lies flat so it does not press into your wrist, and it holds the layers together at the edge.', 'produkt-kante'],
-      ['PU foam', 'The middle is high-density foam. Together with cloth and base, the pad comes to four millimetres.', 'produkt-rolle'],
+      ['PU foam', 'The middle is high-density foam. Together with cloth and base, the pad comes to four millimetres.', 'produkt-schaum'],
       ['Base', 'A herringbone pattern is pressed into the underside. It grips the desk, so there is no need to stick the pad down.', 'produkt-unterseite']],
     aufbauIntro: 'The Control CC01 is made of three layers held together by a seam. Here is each of them on its own.',
 
@@ -120,7 +120,7 @@ export const T = {
 
     kontaktText: 'We answer by email. If you are asking about an order, please include the order number.', thema: 'What is it about?', themen: { frage: 'Question about the pad', bestellung: 'Order', tester: 'Testing' }, testerHilfe: 'Game, DPI, sensitivity, current pad and why you would like to test.', nachricht: 'Message', senden: 'Send message', gesendet: 'Thank you, your message has arrived. We will answer by email.',
     faq: [
-      ['Delivery', '{laender}. {versand}'],
+      ['Delivery', '{laender}. {versand} The pad is packed flat and ready to play.'],
       ['Payment', 'With TWINT or credit card, in Swiss francs.'],
       ['Returns', 'Within 14 days of receiving it, unused and undamaged, in the original packaging where possible. You pay for the return, unless the pad was defective or the wrong item. We refund you within 14 days of checking it, the same way you paid.'],
       ['Something is broken', 'Write to us with the order number and a photo if you can. We replace the pad or refund you. The statutory two-year warranty applies.'],
