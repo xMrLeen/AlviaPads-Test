@@ -19,7 +19,22 @@
   "h": 1067,
   "k": 800
  },
+ "produkt-unterseite": {
+  "b": 1600,
+  "h": 1067,
+  "k": 800
+ },
  "produkt-schaum": {
+  "b": 1600,
+  "h": 1067,
+  "k": 800
+ },
+ "produkt-schichten": {
+  "b": 1600,
+  "h": 1067,
+  "k": 800
+ },
+ "produkt-frei": {
   "b": 1600,
   "h": 1067,
   "k": 800

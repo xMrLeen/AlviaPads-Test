@@ -57,7 +57,7 @@ figure:empty, .weitbild:empty { display: none; }
 .gutzuwissen { margin-top: 1.2rem; color: var(--leise); font-size: .94rem; } .gutzuwissen li { padding: .12rem 0; } .gutzuwissen + p { margin-top: 1rem; }
 
 /* Startseite: weitere Teile */
-.wander { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; } .wa { grid-column: 1 / 7; grid-row: 1 / 3; } .wt { grid-column: 8 / 13; align-self: end; padding-bottom: 2.5rem; } .wt p, .weittext p, .lagentext p { margin-top: .8rem; } .wb { grid-column: 7 / 13; align-self: end; } .wander img { width: 100%; }
+.wander { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; } .wa { grid-column: 1 / 7; grid-row: 1; } .wt { grid-column: 8 / 13; align-self: center; } .wt p, .weittext p, .lagentext p { margin-top: .8rem; } .wb { grid-column: 7 / 13; align-self: end; } .wander img { width: 100%; }
 .weit { position: relative; margin-top: var(--luft); overflow: hidden; } .weitbild { overflow: hidden; height: min(92vh, 62vw); min-height: 26rem; } .weitbild img { width: 100%; height: 112%; object-fit: cover; }
 .weittext { max-width: 1240px; margin: 0 auto; padding: clamp(1.5rem, 3vw, 2.4rem) var(--rand) 0; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; } .weittext h2 { grid-column: 1 / 6; } .weittext p { grid-column: 7 / 13; margin-top: .3rem; } .weittext p + p { margin-top: .9rem; }
 .lagen { display: grid; grid-template-columns: minmax(15rem, 1fr) 2fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; } .lagentext p + p { margin-top: 1rem; } .tisch img { width: 100%; }
@@ -79,7 +79,7 @@ figure:empty, .weitbild:empty { display: none; }
 .karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.5rem; margin-top: 1.5rem; } .karten a { text-decoration: none; display: block; } .karten a > span { display: flex; justify-content: space-between; margin-top: .6rem; } .karten strong { font-weight: 500; }
 
 /* Das ganze Pad nie anschneiden */
-.bahn img[src*="produkt-schraeg"], .bahn img[src*="produkt-oben"] { object-fit: contain; } .bahn .bild:has(img[src*="produkt-"]) { background: #e9edf0; }
+.bahn img[src*="produkt-schraeg"], .bahn img[src*="produkt-oben"], .bahn img[src*="foto-tisch"], .bahn img[src*="foto-lean"] { object-fit: contain; } .bahn .bild:has(img[src*="produkt-"]) { background: #e9edf0; }
 
 /* Aufbau, Ueber uns, Hilfe, Kontakt */
 header > p, header > h1 + p { margin-top: 1rem; } .aufbauseite header { max-width: 40rem; } .aufbauseite article { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; margin-top: clamp(3rem, 7vw, 6rem); align-items: end; } .aufbauseite figure { grid-column: 1 / 8; } .aufbauseite article > div { grid-column: 9 / 13; } .aufbauseite article:nth-of-type(even) figure { grid-column: 6 / 13; } .aufbauseite article:nth-of-type(even) > div { grid-column: 1 / 5; grid-row: 1; } .aufbauseite img { width: 100%; } .aufbau .drehung { margin-top: 0; } .aufbauseite article > div::before { content: ""; display: block; width: 2.6rem; height: 13px; margin-bottom: .8rem; background: var(--rot); border-block: 4px solid var(--weiss); } .aufbauseite article p { margin-top: .8rem; } .aufbauseite article:has(figure:empty) { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--linie); } .aufbauseite article:has(figure:empty) > div { grid-column: 1 / 8 !important; }

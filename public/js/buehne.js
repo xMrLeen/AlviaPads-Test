@@ -3,14 +3,14 @@
 import { gsap, ScrollTrigger, Lenis } from '/vendor/scroll.js'; import { T, maler, umgebung, laden, passend, weich, lerp } from './modell.js'; import { still } from './shop.js';
 const flug = document.querySelector('[data-flug]'), b = flug.querySelector('.buehne'), canvas = b.querySelector('canvas'), $ = s => b.querySelector(s); gsap.registerPlugin(ScrollTrigger);
 if (!still) { const lenis = new Lenis({ lerp: .11 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
-let p = 0, ziel = 0, sicht = true, mx = 0, my = 0; const name = $('.name'), himmel = $('.himmel'), pilatus = $('.pilatus'), vorn = $('.vorn'), nebel = $('.nebel'), titel = $('.titel'), s1 = $('.s1'), s2 = $('.s2'), massX = $('.mx'), massY = $('.my');
+let p = 0, ziel = 0, sicht = true, mx = 0, my = 0; const name = $('.name'), himmel = $('.himmel'), pilatus = $('.pilatus'), nebel = $('.nebel'), titel = $('.titel'), s1 = $('.s1'), s2 = $('.s2'), massX = $('.mx'), massY = $('.my');
 const zeig = (e, a) => { e.style.opacity = a; e.style.visibility = a < .01 ? 'hidden' : 'visible'; };
 function ebenen() {
   const H = innerHeight, hoch = innerWidth / H < .8, w = weich(0, .34, p), auf = weich(.04, .42, p);
   name.style.transform = `translate(-50%, ${w * H * (hoch ? .16 : .34)}px) scale(${lerp(1, hoch ? .62 : .44, w)})`; zeig(name, 1 - weich(.28, .36, p));
-  // Der Blick kippt nach unten: Himmel und Berg wandern oben hinaus, die nahe Kuppe schneller
-  himmel.style.transform = `translate3d(${mx * -6}px, ${-auf * H * .1}px, 0)`; pilatus.style.transform = `translate3d(${mx * -14}px, ${-auf * H * .62}px, 0) scale(${1 + auf * .06})`; vorn.style.transform = `translate3d(${mx * -30}px, ${-auf * H * 1.05}px, 0) scale(${1 + auf * .15})`;
-  zeig(pilatus, 1 - weich(.26, .44, p)); nebel.style.opacity = .9 * (1 - weich(.1, .32, p)); zeig(vorn, 1 - weich(.2, .38, p)); zeig(titel, 1 - weich(.02, .11, p)); zeig(s1, weich(.40, .47, p) * (1 - weich(.58, .64, p))); zeig(s2, weich(.80, .88, p));
+  // Der Blick kippt nach unten: Himmel und Berg wandern oben hinaus
+  himmel.style.transform = `translate3d(${mx * -6}px, ${-auf * H * .1}px, 0)`; pilatus.style.transform = `translate3d(${mx * -14}px, ${-auf * H * .62}px, 0) scale(${1 + auf * .06})`;
+  zeig(pilatus, 1 - weich(.26, .44, p)); nebel.style.opacity = .9 * (1 - weich(.1, .32, p)); zeig(titel, 1 - weich(.02, .11, p)); zeig(s1, weich(.40, .47, p) * (1 - weich(.58, .64, p))); zeig(s2, weich(.80, .88, p));
 }
 if (!still) ScrollTrigger.create({ trigger: flug, start: 'top top', end: 'bottom bottom', onUpdate: s => { ziel = s.progress; } });
 new IntersectionObserver(e => { sicht = e[0].isIntersecting; }).observe(b); addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
