@@ -26,5 +26,19 @@
   "k": 1200,
   "alt_de": "Der Pilatus von Luzern aus, im Morgendunst",
   "alt_en": "Mount Pilatus seen from Lucerne in morning haze"
+ },
+ "wander-weit": {
+  "b": 2400,
+  "h": 1600,
+  "k": 900,
+  "alt_de": "Wanderer von hinten auf einem Bergweg, das schwarze Mousepad in der Hand",
+  "alt_en": "Hiker seen from behind on a mountain path, the black mousepad in hand"
+ },
+ "wander-fels": {
+  "b": 2400,
+  "h": 1600,
+  "k": 900,
+  "alt_de": "Das ALVIA Mousepad liegt auf einem Kalkfelsen mit weiss-rot-weisser Wegmarkierung",
+  "alt_en": "The ALVIA mousepad lying on a limestone rock with a white-red-white trail mark"
  }
 }
