@@ -20,7 +20,7 @@ new IntersectionObserver(e => { sicht = e[0].isIntersecting; }).observe(b); addE
   const sonne = new T.DirectionalLight(0xffffff, 1.7); sonne.position.set(-5, 6, 2); const rand = new T.DirectionalLight(0xdfe9f5, 1.1); rand.position.set(4, 2.4, -6); s.add(sonne, rand);
   const passt = passend(r, kam, canvas), blick = new T.Vector3(), ort = new T.Vector3(), v = new T.Vector3();
   // Stationen: [Fortschritt, Ort xyz, Blick xyz, Drehung y, Neigung x]
-  const breit = [[0, 0, 3.1, 11.8, 0, .06, 0, -.30, .10], [.36, .5, 14.6, 2.2, .5, 0, .1, 0, 0], [.44, .55, 15.2, .1, .55, 0, 0, 0, 0], [.60, .55, 15, .1, .55, 0, 0, 0, 0], [.86, 2.9, 1.75, 5.0, 1.75, -.1, 1.95, .12, 0], [1, 3.15, 1.35, 4.75, 1.85, -.1, 2.0, .18, 0]];
+  const breit = [[0, .1, 3.1, 12.1, .1, .36, 0, -.30, .10], [.36, .5, 14.6, 2.2, .5, 0, .1, 0, 0], [.44, .55, 15.2, .1, .55, 0, 0, 0, 0], [.60, .55, 15, .1, .55, 0, 0, 0, 0], [.86, 2.9, 1.75, 5.0, 1.75, -.1, 1.95, .12, 0], [1, 3.15, 1.35, 4.75, 1.85, -.1, 2.0, .18, 0]];
   const hochk = [[0, 0, 7.2, 22.5, 0, -.35, 0, -.34, .10], [.36, 0, 27, 3, 0, 0, .1, 0, 0], [.44, -.15, 28, .45, -.15, 0, .3, 0, 0], [.60, -.15, 27.5, .45, -.15, 0, .3, 0, 0], [.86, 3.2, 4.4, 8.2, 2.15, -.1, 2.0, .12, 0], [1, 3.4, 3.7, 7.6, 2.25, -.1, 2.05, .18, 0]];
   // Ansicht von oben: Das Pad fuellt hoechstens 68 % der Hoehe, und ueber ihm bleibt Platz fuer Kopfzeile und Masslinie (126 px)
   const OBEN = 126, UNTEN = 48; function einpassen() { const H = canvas.clientHeight || innerHeight, px = Math.min(H * .68, H - OBEN - UNTEN), hoehe = 5 * H / (2 * Math.tan(Math.PI * 13 / 180) * px), mitte = Math.max(H / 2, OBEN + px / 2), z = -(mitte - H / 2) * 5 / px;
