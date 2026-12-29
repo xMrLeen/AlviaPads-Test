@@ -13,6 +13,7 @@ export const weg = (l, k, rest = '') => `/${l}/${WEGE[k][l === 'de' ? 0 : 1]}${r
 export const T = {
   de: {
     lang: 'de-CH', andere: 'English',
+    warteKnopf: 'Auf die Warteliste', warteSenden: 'Eintragen', warteHinweis: 'Wir speichern deine E-Mail-Adresse für die Warteliste und schreiben dir zum Verkaufsstart.', warteOk: 'Danke, du stehst auf der Liste. Schau in dein Postfach.', warteOkKurz: 'Danke, du stehst auf der Liste.', warteDoppelt: 'Diese Adresse steht schon auf der Liste.', warteFalsch: 'Bitte gib eine gültige E-Mail-Adresse ein.', warteFehler: 'Das hat nicht geklappt. Bitte versuch es noch einmal.', warteAus: 'Die Warteliste ist noch nicht in Betrieb.',
     titelStart: 'ALVIA: Mauspad aus Stoff, entworfen in der Schweiz',
     beschr: 'ALVIA Control CC01: schwarzes Mauspad aus Stoff, 500 × 500 × 4 mm, mit vernähter Kante und rutschfester Unterseite. Entworfen in der Schweiz.',
     zumInhalt: 'Zum Inhalt', shop: 'Shop', aufbau: 'Aufbau', ueber: 'Über uns', hilfe: 'Hilfe', korb: 'Warenkorb', kontakt: 'Kontakt', menue: 'Menü', startseite: 'ALVIA, zur Startseite', start: 'Start',
@@ -74,6 +75,7 @@ export const T = {
   },
   en: {
     lang: 'en', andere: 'Deutsch',
+    warteKnopf: 'Join the waiting list', warteSenden: 'Sign up', warteHinweis: 'We store your email address for the waiting list and write to you when sales start.', warteOk: 'Thank you, you are on the list. Check your inbox.', warteOkKurz: 'Thank you, you are on the list.', warteDoppelt: 'This address is already on the list.', warteFalsch: 'Please enter a valid email address.', warteFehler: 'That did not work. Please try again.', warteAus: 'The waiting list is not active yet.',
     titelStart: 'ALVIA: cloth mousepad, designed in Switzerland',
     beschr: 'ALVIA Control CC01: black cloth mousepad, 500 × 500 × 4 mm, with stitched edges and an anti-slip base. Designed in Switzerland.',
     zumInhalt: 'Skip to content', shop: 'Shop', aufbau: 'Construction', ueber: 'About', hilfe: 'Help', korb: 'Cart', kontakt: 'Contact', menue: 'Menu', startseite: 'ALVIA, home', start: 'Home',

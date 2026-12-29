@@ -1,0 +1,17 @@
+// Warteliste: ein Knopf, dann E-Mail. Gespeichert und gemailt wird im Google-Skript (warteliste/Code.gs).
+// Hier die Adresse der veröffentlichten Web-App eintragen (endet auf /exec).
+const ZIEL = '';
+const w = document.querySelector('[data-warte]'), knopf = w.querySelector('[data-oeffnen]'), form = w.querySelector('[data-form]'), stand = w.querySelector('[data-stand]');
+const feld = form.elements.email, senden = form.querySelector('.knopf');
+knopf.addEventListener('click', () => { knopf.hidden = true; form.hidden = false; feld.focus(); });
+form.addEventListener('submit', async e => {
+  e.preventDefault(); const t = stand.dataset;
+  if (!feld.value || !feld.checkValidity()) { stand.textContent = t.falsch; feld.focus(); return; }
+  if (!ZIEL) { stand.textContent = t.aus; return; }
+  senden.disabled = true; stand.textContent = t.sendet;
+  try {
+    const r = await fetch(ZIEL, { method: 'POST', body: new URLSearchParams({ email: feld.value.trim(), sprache: document.body.dataset.sprache, webseite: form.elements.webseite.value }), signal: AbortSignal.timeout(20000) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.fehler);
+    stand.textContent = j.doppelt ? t.doppelt : j.ohneMail ? t.okkurz : t.ok; form.hidden = true;
+  } catch (f) { stand.textContent = f.message === 'email' ? t.falsch : t.fehler; senden.disabled = false; }
+});

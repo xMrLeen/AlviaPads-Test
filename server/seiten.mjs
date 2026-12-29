@@ -27,7 +27,7 @@ const link = (href, text) => `<a class="link" href="${href}">${text}</a>`;
 const daten = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const haupt = () => katalog().find(p => p.modell) || katalog()[0];
 
-export function rahmen(l, B, { seite, rest = '', titel, beschr, inhalt, klasse = '', skripte = [], noindex = false, kopf = '' }) {
+export function rahmen(l, B, { seite, rest = '', titel, beschr, inhalt, klasse = '', skripte = [], noindex = false, kopf = '', nur = false }) {
   const t = T[l], a = l === 'de' ? 'en' : 'de', f = lies('firma'), s = lies('shop'), i = WEGE[seite] ? seite : 'start', st = lies('statistik').an, p = haupt();
   const nav = (k, txt) => `<a href="${weg(l, k)}"${seite === k ? ' aria-current="page"' : ''}>${txt}</a>`;
   const texte = Object.fromEntries([['anLager', t.anLager('#')], ['knapp', t.knapp('#')], ...['ausverkauft', 'gelegt', 'zumKorb', 'entfernen', 'menge', 'korbLeer', 'zumShop', 'versand', 'kostenlos', 'total', 'zurKasse', 'sendet', 'bezahlen', 'inKorb', 'zerlegen', 'zusammen', 'gesendet', 'testerHilfe'].map(k => [k, t[k]])]);
@@ -36,14 +36,14 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${e(titel)}"><meta property="og:description" content="${e(beschr || t.beschr)}"><meta property="og:image" content="${B}/bild/og.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#e6eaed"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/familjen-grotesk-400-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${datei('css/shop.css')}"><script type="module" src="${datei('js/shop.js')}"></script>${skripte.map(x => `<script type="module" src="${datei(x)}"></script>`).join('')}${kopf}</head>
 <body class="${klasse}" data-sprache="${l}"><a class="sprung" href="#inhalt">${t.zumInhalt}</a>
-<header class="kopf"><a class="logo" href="${weg(l, 'start')}" aria-label="${t.startseite}">${logo}</a><nav aria-label="${t.menue}">${nav('shop', t.shop)}${nav('aufbau', t.aufbau)}${nav('ueber', t.ueber)}${nav('hilfe', t.hilfe)}</nav>
-<div class="rechts"><a class="korb" href="${weg(l, 'korb')}">${t.korb}<b data-korbzahl hidden>0</b></a><a class="sprache" href="${weg(a, i, rest)}" hreflang="${a}" lang="${a}" data-sprache-wahl="${a}" aria-label="${t.andere}"><span${l === 'de' ? ' class="an"' : ''}>DE</span><span${l === 'en' ? ' class="an"' : ''}>EN</span></a><button class="menue" aria-expanded="false" aria-controls="schublade" aria-label="${t.menue}"><i></i><i></i></button></div></header>
-<div id="schublade" hidden><nav>${nav('start', t.start)}${nav('shop', t.shop)}${nav('aufbau', t.aufbau)}${nav('ueber', t.ueber)}${nav('hilfe', t.hilfe)}${nav('kontakt', t.kontakt)}</nav></div>
+<header class="kopf"><a class="logo" href="${weg(l, 'start')}" aria-label="${t.startseite}">${logo}</a>${nur ? '' : `<nav aria-label="${t.menue}">${nav('shop', t.shop)}${nav('aufbau', t.aufbau)}${nav('ueber', t.ueber)}${nav('hilfe', t.hilfe)}</nav>`}
+<div class="rechts">${nur ? '' : `<a class="korb" href="${weg(l, 'korb')}">${t.korb}<b data-korbzahl hidden>0</b></a>`}<a class="sprache" href="${weg(a, i, rest)}" hreflang="${a}" lang="${a}" data-sprache-wahl="${a}" aria-label="${t.andere}"><span${l === 'de' ? ' class="an"' : ''}>DE</span><span${l === 'en' ? ' class="an"' : ''}>EN</span></a>${nur ? '' : `<button class="menue" aria-expanded="false" aria-controls="schublade" aria-label="${t.menue}"><i></i><i></i></button>`}</div></header>
+${nur ? '' : `<div id="schublade" hidden><nav>${nav('start', t.start)}${nav('shop', t.shop)}${nav('aufbau', t.aufbau)}${nav('ueber', t.ueber)}${nav('hilfe', t.hilfe)}${nav('kontakt', t.kontakt)}</nav></div>`}
 <main id="inhalt">${inhalt}</main>
-<footer class="fuss">${bild('fuss', '', { l })}<div class="fussinhalt"><div class="fusskauf">${p ? `<strong>${e(p['name_' + l])}</strong><span>500 × 500 × 4 mm</span>${kaufknopf(weg(l, 'shop'), t.ansehen, chf(p.preis))}` : ''}</div>
+${nur ? '' : `<footer class="fuss">${bild('fuss', '', { l })}<div class="fussinhalt"><div class="fusskauf">${p ? `<strong>${e(p['name_' + l])}</strong><span>500 × 500 × 4 mm</span>${kaufknopf(weg(l, 'shop'), t.ansehen, chf(p.preis))}` : ''}</div>
 <nav aria-label="${t.menue}">${nav('shop', t.shop)}${nav('aufbau', t.aufbau)}${nav('ueber', t.ueber)}${nav('hilfe', t.hilfe)}${nav('kontakt', t.kontakt)}</nav>
 <div class="fusskontakt">${f.email ? `<a href="mailto:${e(f.email)}">${e(f.email)}</a>` : ''}<a href="https://www.tiktok.com/@alviapads.ch" rel="noopener">TikTok @alviapads.ch</a><span>${e(f.name)}, ${f.ort ? e([f.strasse, `${f.plz} ${f.ort}`.trim()].filter(Boolean).join(', ')) : l === 'de' ? 'Schweiz' : 'Switzerland'}</span></div>
-<div class="fusszeile">${[['impressum', l === 'de' ? 'Impressum' : 'Imprint'], ['datenschutz', l === 'de' ? 'Datenschutz' : 'Privacy'], ['agb', l === 'de' ? 'AGB' : 'Terms']].map(([k, x]) => `<a href="${weg(l, k)}">${x}</a>`).join('')}${st ? `<button data-cookies>${t.cookieLink}</button>` : ''}</div></div></footer>
+<div class="fusszeile">${[['impressum', l === 'de' ? 'Impressum' : 'Imprint'], ['datenschutz', l === 'de' ? 'Datenschutz' : 'Privacy'], ['agb', l === 'de' ? 'AGB' : 'Terms']].map(([k, x]) => `<a href="${weg(l, k)}">${x}</a>`).join('')}${st ? `<button data-cookies>${t.cookieLink}</button>` : ''}</div></div></footer>`}
 <aside class="cookies" hidden aria-label="${t.cookieT}"><div><strong>${t.cookieT}</strong><p>${t.cookie}</p></div><div class="knoepfe"><button data-cookie="ja">${t.cookieJa}</button><button data-cookie="nein">${t.cookieNein}</button></div></aside>
 <script type="application/json" id="daten">${daten({ statistik: st, korbWeg: weg(l, 'korb'), kasseWeg: weg(l, 'kasse'), shopWeg: weg(l, 'shop'), maxMenge: s.maxMenge, F: t.F, t: texte })}</script></body></html>`;
 }
@@ -61,19 +61,19 @@ ${s.offen ? '' : `<p class="meldung">${t.zu}</p>`}
 }
 
 export function start(l, B) {
-  const t = T[l], p = haupt();
-  return rahmen(l, B, { seite: 'start', titel: t.titelStart, klasse: 'start', skripte: ['js/buehne.js', 'js/kaufen.js'], inhalt: `
+  const t = T[l];
+  return rahmen(l, B, { seite: 'start', nur: true, titel: t.titelStart, klasse: 'start', skripte: ['js/buehne.js', 'js/warteliste.js'], inhalt: `
 <section class="flug" data-flug><div class="buehne">
 <div class="lage himmel">${bild('berg-himmel', '', { l, eager: true })}</div><div class="lage pilatus">${bild('berg-pilatus', l === 'de' ? 'Pilatus im Morgendunst' : 'Mount Pilatus in morning haze', { l, eager: true })}</div>
 <div class="lage nebel" aria-hidden="true"></div><div class="name">${name}</div>
 <div class="ersatz">${bild('produkt-frei', '', { l, eager: true, sizes: '70vw' })}</div><canvas aria-hidden="true"></canvas>
 <div class="mass mx" aria-hidden="true"><span>500 mm</span></div><div class="mass my" aria-hidden="true"><span>500 mm</span></div>
-<div class="titel"><h1>${t.h1}</h1><p>${t.heroText}</p>${p ? kaufknopf(weg(l, 'shop'), t.ansehen, chf(p.preis)) : ''}</div>
+<div class="titel"><h1>${t.h1}</h1><p>${t.heroText}</p></div>
 <div class="stimme s1"><h2>${t.stimme1}</h2><p>${t.stimme1t}</p></div><div class="stimme s2"><h2>${t.stimme2}</h2><p>${t.stimme2t}</p></div></div></section>
-${p ? `<section class="block angebot"><a class="angebotbild" href="${weg(l, 'shop')}">${bild('produkt-schraeg', p['name_' + l], { l, sizes: '(max-width:900px) 94vw, 680px' })}</a>${kaufbox(l, p, { titel: 'h2', kurz: true })}</section>` : ''}
-<section class="block wander"><figure class="wa">${bild('foto-lean', t.leanBild, { l, sizes: '(max-width:800px) 94vw, 560px' })}</figure><div class="wt"><h2>${t.wanderT}</h2><p>${t.wander}</p></div></section>
-<section class="block lagen logoteil"><div class="lagentext"><h2>${t.weitT}</h2><p>${t.weit}</p></div><figure>${bild('produkt-ecke', l === 'de' ? 'Ecke des Pads mit Logo und vernähter Kante' : 'Corner of the pad with logo and stitched edge', { l, sizes: '(max-width:800px) 94vw, 760px' })}</figure></section>
-<section class="block lagen"><div class="lagentext"><h2>${t.aufbauT}</h2><p>${t.aufbauText}</p><p>${link(weg(l, 'aufbau'), t.aufbauLink)}</p></div><figure>${bild('produkt-schichten', l === 'de' ? 'Stoff, Schaum, Unterseite und Naht des Pads übereinander schwebend' : 'Cloth, foam, base and seam of the pad floating above each other', { l, sizes: '(max-width:800px) 94vw, 760px' })}</figure></section>` });
+<section class="warte" data-warte><button type="button" class="marke" data-oeffnen aria-expanded="false" aria-controls="warteform"><span>${t.warteKnopf}</span></button>
+<form id="warteform" data-form hidden novalidate><label for="warte-email">${t.email}</label><div class="wartezeile"><input id="warte-email" name="email" type="email" autocomplete="email" maxlength="120" required><button class="knopf">${t.warteSenden}</button></div>
+<p class="honig" aria-hidden="true"><input name="webseite" tabindex="-1" autocomplete="off"></p><p class="klein">${t.warteHinweis} ${link(weg(l, 'datenschutz'), l === 'de' ? 'Datenschutz' : 'Privacy')}</p></form>
+<p class="wartestand" role="status" data-stand data-sendet="${e(t.sendet)}" data-ok="${e(t.warteOk)}" data-okkurz="${e(t.warteOkKurz)}" data-doppelt="${e(t.warteDoppelt)}" data-falsch="${e(t.warteFalsch)}" data-fehler="${e(t.warteFehler)}" data-aus="${e(t.warteAus)}"></p></section>` });
 }
 
 /** Der Aufbau als Animation, auf der Produktseite und oben auf der Seite Aufbau */

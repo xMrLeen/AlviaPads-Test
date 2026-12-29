@@ -11,13 +11,13 @@ export const korb = {
   set(k) { try { localStorage.setItem('alvia_korb', JSON.stringify(k)); } catch {} zaehle(); }
 };
 export function dazu(z) { const k = korb.get(), x = k.find(y => y.slug === z.slug); if (x) x.menge = Math.min(D.maxMenge, x.menge + z.menge); else k.push(z); korb.set(k); }
-function zaehle() { const n = korb.get().reduce((a, z) => a + z.menge, 0), b = $('[data-korbzahl]'); b.textContent = n; b.hidden = !n; }
+function zaehle() { const n = korb.get().reduce((a, z) => a + z.menge, 0), b = $('[data-korbzahl]'); if (!b) return; b.textContent = n; b.hidden = !n; }
 zaehle(); addEventListener('storage', zaehle);
 
 const kopf = $('.kopf'), fest = () => kopf.classList.toggle('fest', scrollY > 24); fest(); addEventListener('scroll', fest, { passive: true });
 const m = $('.menue'), sch = $('#schublade');
-m.addEventListener('click', () => { const auf = sch.hidden; sch.hidden = !auf; m.setAttribute('aria-expanded', auf); document.documentElement.style.overflow = auf ? 'hidden' : ''; });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !sch.hidden) { m.click(); m.focus(); } });
+m?.addEventListener('click', () => { const auf = sch.hidden; sch.hidden = !auf; m.setAttribute('aria-expanded', auf); document.documentElement.style.overflow = auf ? 'hidden' : ''; });
+addEventListener('keydown', e => { if (e.key === 'Escape' && sch && !sch.hidden) { m.click(); m.focus(); } });
 $('[data-sprache-wahl]').addEventListener('click', e => { document.cookie = `alvia_sprache=${e.currentTarget.dataset.spracheWahl}; path=/; max-age=31536000; samesite=lax`; });
 
 // Statistik: mit Zustimmung bis auf den Ort, sonst nur Seite und Land
