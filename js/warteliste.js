@@ -3,7 +3,8 @@
 const ZIEL = '';
 const w = document.querySelector('[data-warte]'), knopf = w.querySelector('[data-oeffnen]'), form = w.querySelector('[data-form]'), stand = w.querySelector('[data-stand]');
 const feld = form.elements.email, senden = form.querySelector('.knopf');
-knopf.addEventListener('click', () => { knopf.hidden = true; form.hidden = false; feld.focus(); });
+const oeffnen = () => { knopf.hidden = true; if (!stand.textContent) form.hidden = false; w.scrollIntoView({ block: 'center' }); feld.focus({ preventScroll: true }); };
+knopf.addEventListener('click', oeffnen); document.querySelector('[data-hin]').addEventListener('click', oeffnen);
 form.addEventListener('submit', async e => {
   e.preventDefault(); const t = stand.dataset;
   if (!feld.value || !feld.checkValidity()) { stand.textContent = t.falsch; feld.focus(); return; }
