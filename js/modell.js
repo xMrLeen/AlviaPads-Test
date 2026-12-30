@@ -1,7 +1,7 @@
 // Das ALVIA-Pad in Echtzeit. Einheit 1 = 100 mm, y zeigt nach oben, Mitte = 0, Logo bei +x/+z. Geometrie und Hoehenbilder aus entwurf/render/web.py.
-import * as T from '/vendor/three.js';
+import * as T from '/AlviaPads-Test/vendor/three.js';
 const L = new T.TextureLoader(), klein = matchMedia('(max-width: 900px)').matches, V2 = (x, y) => new T.Vector2(x, y);
-const lade = f => new Promise((ja, nein) => L.load(`/modell/${f}`, t => { t.colorSpace = T.NoColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; ja(t); }, undefined, nein));
+const lade = f => new Promise((ja, nein) => L.load(`/AlviaPads-Test/modell/${f}`, t => { t.colorSpace = T.NoColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; ja(t); }, undefined, nein));
 export function maler(canvas, durchsichtig = true) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: durchsichtig, powerPreference: 'high-performance' });
   r.setPixelRatio(Math.min(devicePixelRatio, klein ? 2 : 1.75)); r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1; return r; }
@@ -54,7 +54,7 @@ function umlegen(o, X) {
   const a = new T.BufferGeometry(); a.setAttribute('position', new T.BufferAttribute(p, 3)); a.setAttribute('normal', new T.BufferAttribute(q, 4, true)); a.setAttribute('uv', new T.BufferAttribute(u, 2)); a.setIndex(new T.BufferAttribute(ix, 1)); return a; }
 
 export async function laden(r) {
-  const k = klein ? '-k' : '', [glb, sh, bh, fh, rh, rf, wo, lo] = await Promise.all([new T.GLTFLoader().loadAsync('/modell/pad.glb'), ...[`stoff_h${k}`, 'boden_h', 'schaum_h', `rand_h${k}`, `rand_f${k}`, 'wolke', 'logo'].map(n => lade(n + '.webp'))]);
+  const k = klein ? '-k' : '', [glb, sh, bh, fh, rh, rf, wo, lo] = await Promise.all([new T.GLTFLoader().loadAsync('/AlviaPads-Test/modell/pad.glb'), ...[`stoff_h${k}`, 'boden_h', 'schaum_h', `rand_h${k}`, `rand_f${k}`, 'wolke', 'logo'].map(n => lade(n + '.webp'))]);
   const X = glb.asset.extras, B = 500, kS = karte(r, sh, null, ...X.stoff, .16, 'pow(c, 1.5) * 1.35 + .04'), kB = karte(r, bh, null, X.boden, X.boden, .30, '.12 + .72 * smoothstep(.0, .75, c)'), kF = karte(r, fh, null, X.schaum, X.schaum, .11, '.12 + .80 * c'), kR = karte(r, rh, rf, X.laenge * 100, X.randHoch, X.randTiefe, 'v');
   lo.wrapS = lo.wrapT = T.ClampToEdgeWrapping; lo.anisotropy = 8; const [lx, ly, lb, lh] = X.logo;
   const mat = {

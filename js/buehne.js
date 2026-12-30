@@ -1,6 +1,6 @@
 // Startseite: Das Pad schwebt vor dem Pilatus, der Name steht dazwischen. Beim Scrollen sinkt der Name hinter das Pad,
 // die Kamera steigt darueber (500 × 500 mm) und zieht dann hinunter zu Logo und Naht.
-import { gsap, ScrollTrigger, Lenis } from '/vendor/scroll.js'; import { T, maler, umgebung, laden, passend, weich, lerp } from './modell.js'; import { still } from './shop.js';
+import { gsap, ScrollTrigger, Lenis } from '/AlviaPads-Test/vendor/scroll.js'; import { T, maler, umgebung, laden, passend, weich, lerp } from './modell.js'; import { still } from './shop.js';
 const flug = document.querySelector('[data-flug]'), b = flug.querySelector('.buehne'), canvas = b.querySelector('canvas'), $ = s => b.querySelector(s); gsap.registerPlugin(ScrollTrigger);
 if (!still) { const lenis = new Lenis({ lerp: .11 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
 let p = 0, ziel = 0, sicht = true, mx = 0, my = 0; const name = $('.name'), himmel = $('.himmel'), pilatus = $('.pilatus'), nebel = $('.nebel'), titel = $('.titel'), s1 = $('.s1'), s2 = $('.s2'), massX = $('.mx'), massY = $('.my');

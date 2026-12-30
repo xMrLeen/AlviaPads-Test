@@ -1,7 +1,7 @@
 // Warenkorb, Kasse, Kontakt
 import { D, l, chf, korb, post, $, $$ } from './shop.js';
 const el = (n, k = {}, ...kinder) => { const e = document.createElement(n); for (const [a, v] of Object.entries(k)) a in e && a !== 'list' ? e[a] = v : e.setAttribute(a, v); e.append(...kinder.filter(x => x !== null && x !== undefined)); return e; };
-let kat = null; const holen = async () => kat ||= await fetch('/katalog.json').then(r => r.json());
+let kat = null; const holen = async () => kat ||= await fetch('/AlviaPads-Test/katalog.json').then(r => r.json());
 function rechne(k) { const P = new Map(kat.produkte.map(p => [p.slug, p])), pos = k.map(z => ({ z, p: P.get(z.slug) })).filter(q => q.p), waren = pos.reduce((a, q) => a + q.p.preis * q.z.menge, 0), versand = kat.gratisAb !== null && waren >= kat.gratisAb ? 0 : kat.versand; return { pos, waren, versand, total: waren + versand }; }
 const summe = (r, zeilen) => { const t = el('table', { className: 'summe' }), z = (a, b, c = '') => t.append(el('tr', { className: c }, el('td', {}, a), el('td', {}, b))); if (zeilen) r.pos.forEach(q => z(`${q.z.menge} × ${q.p[l]}`, chf(q.p.preis * q.z.menge))); z(D.t.versand, r.versand ? chf(r.versand) : D.t.kostenlos); z(D.t.total, chf(r.total), 'total'); return t; };
 const leer = () => [el('p', {}, D.t.korbLeer), el('p', {}, el('a', { className: 'link', href: D.shopWeg }, D.t.zumShop))];
@@ -12,7 +12,7 @@ async function maleKorb() {
   ki.replaceChildren(...r.pos.map((q, n) => {
     const max = Math.max(1, Math.min(D.maxMenge, q.p.bestand)), setze = m => { const kk = korb.get(); if (m < 1) kk.splice(n, 1); else kk[n].menge = Math.min(m, max); korb.set(kk); maleKorb(); }, inp = el('input', { value: q.z.menge, inputMode: 'numeric', ariaLabel: D.t.menge });
     inp.onchange = () => setze(Math.max(1, parseInt(inp.value, 10) || 1));
-    return el('div', { className: 'korbzeile' }, el('img', { src: q.p.bild || '/bild/produkt-schraeg-k.webp', alt: '' }), el('div', {}, el('strong', {}, q.p[l]), el('small', {}, chf(q.p.preis)), el('div', { className: 'menge' }, el('button', { type: 'button', ariaLabel: '−', onclick: () => setze(q.z.menge - 1) }, '−'), inp, el('button', { type: 'button', ariaLabel: '+', disabled: q.z.menge >= max, onclick: () => setze(q.z.menge + 1) }, '+')), el('button', { type: 'button', className: 'still', onclick: () => setze(0) }, D.t.entfernen)), el('strong', {}, chf(q.p.preis * q.z.menge)));
+    return el('div', { className: 'korbzeile' }, el('img', { src: q.p.bild || '/AlviaPads-Test/bild/produkt-schraeg-k.webp', alt: '' }), el('div', {}, el('strong', {}, q.p[l]), el('small', {}, chf(q.p.preis)), el('div', { className: 'menge' }, el('button', { type: 'button', ariaLabel: '−', onclick: () => setze(q.z.menge - 1) }, '−'), inp, el('button', { type: 'button', ariaLabel: '+', disabled: q.z.menge >= max, onclick: () => setze(q.z.menge + 1) }, '+')), el('button', { type: 'button', className: 'still', onclick: () => setze(0) }, D.t.entfernen)), el('strong', {}, chf(q.p.preis * q.z.menge)));
   }), summe(r), el('p', { className: 'zurkasse' }, el('a', { className: 'marke', href: D.kasseWeg }, el('span', {}, D.t.zurKasse), el('b', {}, chf(r.total)))));
 }
 if (ki) maleKorb();

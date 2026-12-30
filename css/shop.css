@@ -1,5 +1,5 @@
 /* ALVIA. Farben aus dem Hauptbild: Morgendunst, Tuchschwarz, Fels. Rot ist die Bergweg-Markierung: fuer Kaufen und als Wegzeichen im Aufbau. */
-@font-face { font-family: "Familjen Grotesk"; src: url("/fonts/familjen-grotesk-400-700.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url("/AlviaPads-Test/fonts/familjen-grotesk-400-700.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
 :root {
   --grund: #e6eaed; --hell: #f3f5f7; --tinte: #15191d; --leise: #4d575f; --linie: #c5ccd2; --rot: #c81e2a; --rot-tief: #a81620; --weiss: #fff;
   --s1: 1rem; --s2: 1.25rem; --s3: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); --s4: clamp(1.9rem, 1.3rem + 2.1vw, 3rem);
@@ -39,7 +39,7 @@ figure:empty, .weitbild:empty { display: none; }
 .buehne canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; pointer-events: none; } .mit3d canvas { opacity: 1; } .ersatz { transition: opacity .7s; } .mit3d .ersatz { opacity: 0; }
 .lage { position: absolute; inset-inline: -2%; will-change: transform; } .lage img { width: 100%; } .himmel { top: -4%; bottom: -14%; } .himmel img { height: 100%; object-fit: cover; }
 .pilatus { bottom: calc(22% - max(0px, (100vw - 160vh) * .35)); } .vorn { bottom: -11.5vw; }
-.nebel { inset-inline: 0; bottom: 34%; height: 24vw; background: url("/bild/nebel.webp") 0 50% / auto 100% repeat-x; opacity: .9; animation: zieht 160s linear infinite; } @keyframes zieht { to { background-position-x: calc(-24vw * 2600 / 700); } }
+.nebel { inset-inline: 0; bottom: 34%; height: 24vw; background: url("/AlviaPads-Test/bild/nebel.webp") 0 50% / auto 100% repeat-x; opacity: .9; animation: zieht 160s linear infinite; } @keyframes zieht { to { background-position-x: calc(-24vw * 2600 / 700); } }
 .name { position: absolute; left: 50%; top: 18%; width: min(82vw, 132vh); color: var(--tinte); transform: translate(-50%, 0); transform-origin: 50% 50%; will-change: transform; } .name svg { width: 100%; height: auto; }
 .buehne .ersatz { position: absolute; left: 50%; top: 40%; width: min(66vw, 100vh); transform: translateX(-50%); }
 .titel { position: absolute; left: var(--rand); right: var(--rand); bottom: 7.5vh; display: grid; grid-template-columns: 1fr auto; column-gap: 2rem; align-items: end; } .titel h1 { font-size: clamp(1.35rem, 1rem + 1.1vw, 1.9rem); grid-column: 1; } .titel p { grid-column: 1; max-width: 27rem; margin-top: .45rem; color: #2f383f; } .titel .marke { grid-column: 2; grid-row: 1 / span 2; }
