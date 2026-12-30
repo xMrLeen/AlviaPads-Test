@@ -1,6 +1,6 @@
 // Warteliste: ein Knopf, dann E-Mail. Gespeichert und gemailt wird im Google-Skript (warteliste/Code.gs).
-// Hier die Adresse der veröffentlichten Web-App eintragen (endet auf /exec).
-const ZIEL = '';
+// Adresse der veröffentlichten Web-App (endet auf /exec).
+const ZIEL = 'https://script.google.com/macros/s/AKfycbwHINsJGh4D88o2lo4h6gxz3vzzw74qtIIGtsxFXi2G6-aILt4Ibix88adHC85fur6rpA/exec';
 const w = document.querySelector('[data-warte]'), knopf = w.querySelector('[data-oeffnen]'), form = w.querySelector('[data-form]'), stand = w.querySelector('[data-stand]');
 const feld = form.elements.email, senden = form.querySelector('.knopf');
 const fenster = w.querySelector('[data-dialog]'), oeffnen = () => { fenster.showModal(); if (!form.hidden) feld.focus(); };
