@@ -2,7 +2,7 @@
 
 Shop für das Mauspad ALVIA Control CC01, mit Admin-Bereich, Lager, TWINT und Kreditkarte, E-Mails und Besucherkarte. Läuft lokal mit Node.js (ab 22.13), ohne weitere Pakete.
 
-**Vorschau:** <https://xmrleen.github.io/AlviaPads-Test/> (Branch `gh-pages`, nur zum Ansehen: ohne Bestellen, Kontaktformular und Admin). Neu bauen: `node server/export.mjs <ordner>`
+**Online:** <https://alviapads.ch/> mit Warteliste (Branch `gh-pages`, ohne Bestellen, Kontaktformular und Admin). Neu bauen: `node server/export.mjs <ordner>`
 
 ## Starten
 
