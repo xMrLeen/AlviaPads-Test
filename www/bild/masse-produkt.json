@@ -1,0 +1,42 @@
+{
+ "produkt-oben": {
+  "b": 1600,
+  "h": 1600,
+  "k": 800
+ },
+ "produkt-schraeg": {
+  "b": 1600,
+  "h": 1067,
+  "k": 800
+ },
+ "produkt-ecke": {
+  "b": 1600,
+  "h": 1067,
+  "k": 800
+ },
+ "produkt-kante": {
+  "b": 1600,
+  "h": 1067,
+  "k": 800
+ },
+ "produkt-unterseite": {
+  "b": 1600,
+  "h": 1067,
+  "k": 800
+ },
+ "produkt-schaum": {
+  "b": 1600,
+  "h": 1067,
+  "k": 800
+ },
+ "produkt-schichten": {
+  "b": 1600,
+  "h": 1067,
+  "k": 800
+ },
+ "produkt-frei": {
+  "b": 1600,
+  "h": 1067,
+  "k": 800
+ }
+}
