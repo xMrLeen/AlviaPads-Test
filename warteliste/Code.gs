@@ -1,5 +1,5 @@
-// ALVIA Warteliste: speichert die Adresse in dieser Tabelle, schickt ein Danke und meldet dir den Eintrag.
-// Einrichten: Google-Tabelle öffnen > Erweiterungen > Apps Script > diesen Text einfügen > Bereitstellen > Web-App,
+// ALVIA Warteliste: schickt ein Danke und meldet dir jeden Eintrag per E-Mail. Ohne Tabelle.
+// Einrichten: script.google.com > Neues Projekt > diesen Text einfügen > Bereitstellen > Web-App,
 // "Ausführen als: Ich", "Zugriff: Jeder".
 const MELDUNG_AN = 'alviapads@gmail.com';
 
@@ -14,30 +14,27 @@ function doPost(e) {
   const email = String(p.email || '').trim().toLowerCase(), l = p.sprache === 'de' ? 'de' : 'en';
   if (email.length > 120 || !/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) return antwort({ ok: false, fehler: 'email' });
 
+  // Das Skript merkt sich die Adressen intern, damit niemand zweimal eine Mail bekommt.
   const schloss = LockService.getScriptLock(); schloss.waitLock(15000);
-  let blatt, zeile;
   try {
-    blatt = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    if (blatt.getLastRow() === 0) blatt.appendRow(['Zeit', 'E-Mail', 'Sprache', 'Danke-Mail']);
-    const da = blatt.getRange(1, 2, blatt.getLastRow(), 1).getValues().some(z => z[0] === email);
-    if (da) return antwort({ ok: true, doppelt: true });
-    blatt.appendRow([new Date(), email, l, 'offen']); zeile = blatt.getLastRow();
-    SpreadsheetApp.flush();
+    const liste = PropertiesService.getScriptProperties();
+    if (liste.getProperty(email)) return antwort({ ok: true, doppelt: true });
+
+    // Zuerst die Meldung an dich: Sie ist dein Nachweis. Klappt sie nicht, kann man es später nochmal versuchen.
+    try {
+      MailApp.sendEmail(MELDUNG_AN, 'Neu auf der Warteliste: ' + email, email + ' (' + l + ')');
+    } catch (f) { console.error(f); return antwort({ ok: false, fehler: 'mail' }); }
+    liste.setProperty(email, new Date().toISOString());
   } finally { schloss.releaseLock(); }
 
-  // Der Eintrag ist gespeichert. Scheitert eine Mail (z. B. Tageslimit), bleibt er trotzdem.
   let gedankt = true;
   try {
     MailApp.sendEmail(email, DANKE[l].betreff, DANKE[l].text, { name: 'Alvia Pads', replyTo: MELDUNG_AN });
-    blatt.getRange(zeile, 4).setValue('gesendet');
   } catch (f) { console.error(f); gedankt = false; }
-  try {
-    MailApp.sendEmail(MELDUNG_AN, 'Neu auf der Warteliste: ' + email, email + ' (' + l + ')\nEinträge insgesamt: ' + (zeile - 1));
-  } catch (f) { console.error(f); }
   return antwort({ ok: true, ohneMail: !gedankt });
 }
 
 // Einmal im Editor ausführen: fragt die Berechtigungen ab und schickt dir eine Testmail.
-function test() { SpreadsheetApp.getActiveSpreadsheet().getName(); MailApp.sendEmail(MELDUNG_AN, 'ALVIA Warteliste: Test', 'Das Skript kann E-Mails senden.'); }
+function test() { PropertiesService.getScriptProperties().getKeys(); MailApp.sendEmail(MELDUNG_AN, 'ALVIA Warteliste: Test', 'Das Skript kann E-Mails senden.'); }
 
 function antwort(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
