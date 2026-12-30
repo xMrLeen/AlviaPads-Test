@@ -18,7 +18,7 @@ const kopf = $('.kopf'), fest = () => kopf.classList.toggle('fest', scrollY > 24
 const m = $('.menue'), sch = $('#schublade');
 m?.addEventListener('click', () => { const auf = sch.hidden; sch.hidden = !auf; m.setAttribute('aria-expanded', auf); document.documentElement.style.overflow = auf ? 'hidden' : ''; });
 addEventListener('keydown', e => { if (e.key === 'Escape' && sch && !sch.hidden) { m.click(); m.focus(); } });
-$('[data-sprache-wahl]').addEventListener('click', e => { document.cookie = `alvia_sprache=${e.currentTarget.dataset.spracheWahl}; path=/AlviaPads-Test/; max-age=31536000; samesite=lax`; });
+$('[data-sprache-wahl]').addEventListener('click', e => { document.cookie = `alvia_sprache=${e.currentTarget.dataset.spracheWahl}; path=/; max-age=31536000; samesite=lax`; });
 
 // Statistik: mit Zustimmung bis auf den Ort, sonst nur Seite und Land
 const ok = () => /(?:^|; )alvia_ok=(ja|nein)/.exec(document.cookie)?.[1], tafel = $('.cookies'); let gemeldet = false;
